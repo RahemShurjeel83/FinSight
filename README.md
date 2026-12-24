@@ -1,76 +1,111 @@
-# FinSight — Stock Market Sentiment Analysis Dashboard
+# FinSight
 
-A Streamlit dashboard that combines financial news sentiment analysis with stock return correlations using VADER and FinBERT models.
+**Does financial news move stock prices, or follow them?**
 
-## Features
+In this study, news followed price moves slightly more than it came before them.
+The effect is very small, a second scoring method did not confirm it, and we
+cannot tell which came first within a single day.
 
-- **Real-time Stock Data** — fetches live prices via Yahoo Finance
-- **Dual Sentiment Analysis** — VADER (rule-based) + FinBERT (domain-specific transformer)
-- **Interactive Visualizations** — Plotly charts overlaying sentiment scores with stock returns
-- **Market Overview** — aggregate sentiment trends across multiple tickers
-- **Custom Analysis** — score any financial headline on the fly
+## What prices did around strong news
 
-## Dataset
+![Average daily returns minus SPY, from 5 days before to 5 days after strong good and bad news](results/event_study.png)
 
-The app uses the [FinancialPhraseBank](https://www.kaggle.com/datasets/ankurzing/sentiment-analysis-for-financial-news) dataset (`all-data.csv`).  
-Download it from Kaggle and place it in the same folder as `FinSight.py` before running.
+Most of the move is on the news day itself. Prices had often risen before good
+news. **After strong bad news, falls continued:** 0.49% more over the next five
+days, or 0.42% without GameStop (GME). Random dates rarely showed falls that
+large, though without GME it was close.
 
-## Installation
+## The two main tests
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/RahemShurjeel83/FinSight.git
-   cd FinSight
-   ```
+| Test | All 30 companies | Without GME | Result |
+|---|---|---|---|
+| **News first:** today's news, next day's return | 0.006 (-0.008 to 0.019) | 0.009 (-0.005 to 0.022) | No clear link |
+| **Price first:** yesterday's return, today's news | 0.046 (0.033 to 0.058) | 0.045 (0.032 to 0.058) | Small link |
+| Difference | 0.040 (0.023 to 0.057) | 0.037 (0.020 to 0.054) | Price first is stronger |
 
-2. **Create and activate a virtual environment:**
-   ```bash
-   # Windows
-   python -m venv venv
-   venv\Scripts\activate
+0 means no link and 1 a perfect match. Brackets show the range that fits the
+data; if it includes 0, chance could explain the result.
 
-   # Mac / Linux
-   python -m venv venv
-   source venv/bin/activate
-   ```
+## Read this with care
 
-3. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+- **The effect is small.** Take any two days with news for one company. The one that
+  followed the better return also has the better news about 51 to 52 times in 100, on
+  average. Pure chance would be 50.
+- **One result partly disagrees.** Prices kept falling, compared with the market, after
+  strong bad news. That is news coming before a price move, not after it.
+- **VADER does not confirm it.** With VADER, the price-first link is 0.010 and
+  could be chance. The main scorer was FinBERT, which matched 150 hand labels
+  better (0.592 against 0.479, where 1 is perfect), but still disagreed with
+  about 4 in 10.
+- **Order within a day is unknown.** The headlines have dates but no reliable
+  times.
+- **Coming first is not causing.** One event can move both the price and the news.
+- **These are large, much-covered US companies.** Other stocks may differ.
 
-## Usage
+## How it was done
+
+- **Data:** 64,249 headlines about 30 companies in 10 industries, 2014 to 2023.
+  Companies were chosen by headline coverage, never by returns.
+- **Tone:** each headline scores from -1 (bad) to +1 (good), averaged per company
+  and day. Days with no headlines are left out, not counted as neutral.
+- **Returns:** the stock's move minus the market's (SPY). If a stock gains 3% and
+  SPY gains 1%, the result is +2%.
+- **Plan first:** the tests and decision rules were written in
+  [TEST_PLAN.md](TEST_PLAN.md) before any returns were calculated.
+
+## See the report
 
 ```bash
-streamlit run FinSight.py
+git clone https://github.com/RahemShurjeel83/FinSight.git
+cd FinSight
+python -m venv venv
+venv\Scripts\activate          # Mac / Linux: source venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
-The dashboard opens in your browser at `http://localhost:8501`.
+`requirements.txt` holds only the three packages the page needs. The page reads
+the saved summaries in [results/](results) and downloads no data.
 
-## How to Use
+![The one-page report](results/report_page.png)
 
-1. **Home** — pick a ticker, set a date range, and click *Run Analysis* to see sentiment vs. returns
-2. **Custom Analysis** — enter any financial headline and get VADER + FinBERT scores instantly
-3. **Market Overview** — explore aggregate sentiment trends and score distributions across all tickers
+## Repeat the study
 
-## Technologies
+This needs the packages above **and** the larger set in
+[study/requirements.txt](study/requirements.txt), which adds the statistics,
+download and FinBERT packages. You don't need them just to see the report.
 
-| Library | Purpose |
-|---|---|
-| Streamlit | Web dashboard |
-| VADER Sentiment | Rule-based sentiment analysis |
-| FinBERT (ProsusAI) | Finance-domain transformer model |
-| yfinance | Real-time stock data |
-| Plotly | Interactive charts |
-| Pandas / NumPy | Data processing |
-| PyTorch | FinBERT backend |
+```bash
+pip install -r study/requirements.txt
+python study/get_prices.py
+python study/get_headlines.py
+python study/score_headlines.py    # FinBERT: about 15 minutes or more
+python study/main_tests.py
+python study/event_study.py
+python study/extra_checks.py
+python chart.py
+python -m pytest study
+```
 
-## Models
+`make_labels.py` and `compare_models.py` compare VADER and FinBERT with hand
+labels. You need to make your own labels to run the comparison. The one-off count
+that chose the 30 companies is not included as a script; its rules are described
+in the test plan.
 
-- **VADER** — lexicon-based analyzer, fast and good for short financial phrases
-- **FinBERT** — BERT fine-tuned on financial text; slower but domain-aware
-- Scores range from **-1** (very negative) to **+1** (very positive)
+## Data and licences
 
-## License
+- **FNSPID**, by Zihan Dong, Xinyu Fan and Zhiyuan Peng (2024):
+  [paper](https://arxiv.org/abs/2402.06698),
+  [data](https://huggingface.co/datasets/Zihan1004/FNSPID). Licensed CC BY-NC 4.0:
+  **non-commercial use only**. Headlines were read from
+  [this copy](https://huggingface.co/datasets/sabareesh88/FNSPID_nasdaq).
+- **No headlines or prices are included here**, only summary results. Scripts save
+  raw data in `data/`, which git ignores.
+- **[FinBERT](https://huggingface.co/ProsusAI/finbert)** is licensed CC BY-NC-SA
+  4.0, also non-commercial.
+- **[Twitter Financial News Sentiment](https://huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment)**,
+  listed as MIT, was used only to compare the scorers.
+- The code is under the [MIT License](LICENSE). That licence does not cover the
+  data.
 
-MIT License — see [LICENSE](LICENSE).
+This is not investment advice.

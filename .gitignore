@@ -181,8 +181,13 @@ cython_debug/
 .cursorindexingignore
 
 # Streamlit
-.streamlit/
+.streamlit/secrets.toml
 
 # Hugging Face model cache (FinBERT weights — large, re-downloaded automatically)
 .cache/
 huggingface/
+
+# Raw data: never commit headlines or prices
+/data/
+*.parquet
+all-data.csv

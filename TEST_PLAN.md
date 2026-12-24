@@ -1,11 +1,11 @@
 # Test plan
 
-**Status: DRAFT. No returns have been calculated and no headlines scored.**
+**Sections 1 to 7 were written before any returns were calculated or headlines scored. Section 8 lists what was added later.**
 
 Question: does financial news move stock prices, or follow them?
 
 This plan is written before seeing any results, so the tests cannot be adjusted
-to fit them. Any later change goes in the log at the bottom, with the reason.
+to fit them.
 
 All worked examples use made-up numbers.
 
@@ -167,6 +167,9 @@ All of them are reported, whatever they show.
   companies had no price file and are missing.
 - **Trading profits.** Costs are not included, and this is not advice.
 
-## Change log
+## 8. Added later
 
-- None yet.
+- **Price data.** Returns that cross 2 April 2020 are dropped, like those at the other
+  two joins. 5 December 2018 was a market holiday and is not a trading day. Apart from
+  the joins, the moves above 40% are GME in 2020-2021 and OXY on 9 March 2020. None is
+  a stock split, so all were kept.

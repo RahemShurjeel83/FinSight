@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 import main_tests as m
+from explore_summary import times_in_100
 
 m.REPEATS = 200
 
@@ -46,3 +47,11 @@ def test_alignment_by_hand():
     assert day.loc[0, "tone"] == pytest.approx(0.5)
     assert day.loc[0, "day_before"] == pytest.approx(2)   # Friday: 3% - 1%
     assert day.loc[0, "day_after"] == pytest.approx(-3)   # Tuesday: -4% - -1%
+
+
+def test_times_in_100():
+    up = np.array([1, 2, 3])
+    assert times_in_100(up, up) == 100
+    assert times_in_100(up, -up) == 0
+    assert times_in_100(up, np.array([1, 3, 2])) == pytest.approx(200 / 3)
+    assert times_in_100(up, np.array([1, 1, 1])) == 50

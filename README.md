@@ -68,16 +68,18 @@ streamlit run app.py
 ```
 
 `requirements.txt` holds only the four packages the page needs. The page reads
-the saved summaries in [results/](results) and downloads no data. Under the
-findings it has three tabs:
+the saved summaries in [results/](results) and downloads no data. It has two
+screens:
 
-- **Explore:** each company's and industry's results, with or without GME. These
-  are noisy and exploratory, and do not change the main answer.
-- **Model check:** what VADER and FinBERT got right and confused on 150 hand
-  labels, as counts only.
-- **Method:** the five steps, with a made-up weekend headline as an example.
+- **Company explorer:** pick one of the 30 companies to see, in plain words,
+  whether its news reacts to the price or predicts it, how the stock moved around
+  its strongest news, its news by year, and how it compares. One company has
+  little data, so these results are noisy and exploratory, and do not change the
+  main answer.
+- **Full study:** the overall findings, how VADER and FinBERT did against 150
+  hand labels, and the method with a made-up example.
 
-![The one-page report](results/report_page.png)
+![The company explorer](results/report_page.png)
 
 ## Repeat the study
 
@@ -94,6 +96,7 @@ python study/main_tests.py
 python study/event_study.py
 python study/extra_checks.py
 python study/explore_summary.py
+python study/company_summary.py
 python chart.py
 python -m pytest study
 ```

@@ -177,3 +177,5 @@ All of them are reported, whatever they show.
   They use the same method, with 95% ranges, and never change the main answer. They are
   also shown as "times in 100": of any two days with news, how often the day with more
   of one thing also has more of the other. 50 is pure chance.
+- **Company explorer.** Also exploratory. It repeats the event study for each company,
+  with its own random dates. Fewer than 20 events of one kind is marked too few to read.

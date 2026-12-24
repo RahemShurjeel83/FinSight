@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 import event_study as e
+from company_summary import company_events, yearly
 
 e.REPEATS, e.RANDOM_SETS = 300, 200
 
@@ -55,3 +56,20 @@ def test_bad_joins_are_dropped():
                         for t in ("AAA", "SPY")])
     moves = e.close_to_close(prices)["AAA"]
     assert np.isnan(moves["2020-07-06"]) and moves["2020-07-07"] == pytest.approx(0)
+
+
+def test_company_events_finds_each_companys_own_move():
+    news, returns = fake(0)
+    _, parts = company_events(news, returns)
+    good = parts[(parts["news"] == "good") & (parts["part"] == "news day")]
+    assert len(good) == 3 and good["average"].tolist() == pytest.approx([2, 2, 2], abs=0.3)
+    assert (good["average"] > good["random_high"]).all()
+
+
+def test_yearly_counts_and_hides_thin_years():
+    dates = pd.to_datetime(["2015-03-02"] * 20 + ["2016-03-01"] * 5)
+    news = pd.DataFrame({"ticker": "KO", "trading_day": dates, "finbert": [1.0, 0.0] * 10 + [1.0] * 5})
+    table = yearly(news).set_index(["ticker", "year"])
+    assert table.loc[("KO", 2015)].tolist() == [20, 0.5]
+    assert table.loc[("KO", 2016), "headlines"] == 5 and np.isnan(table.loc[("KO", 2016), "tone"])
+    assert table.loc[("KO", 2017), "headlines"] == 0

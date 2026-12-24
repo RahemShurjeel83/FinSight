@@ -35,3 +35,16 @@ COMPANIES = {
     "WAG": ("Walgreens", ["WAG", "WBA"], r"\bWalgreen"),
     "WFC": ("Wells Fargo", ["WFC"], r"\bWells"),
 }
+
+INDUSTRIES = {
+    "Consumer discretionary": ["CMCSA", "CMG", "GME"],
+    "Consumer staples": ["COST", "KO", "WAG"],
+    "Energy": ["CVX", "EOG", "OXY"],
+    "Financials": ["GS", "MS", "WFC"],
+    "Health care": ["ABBV", "GILD", "MRK"],
+    "Industrials": ["CSX", "FDX", "GE"],
+    "Information technology": ["CRM", "INTC", "MU"],
+    "Materials": ["CLF", "MOS", "NEM"],
+    "Telecoms": ["CCI", "CTL", "T"],
+    "Utilities": ["D", "DUK", "NEE"],
+}

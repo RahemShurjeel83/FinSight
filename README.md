@@ -10,6 +10,9 @@ cannot tell which came first within a single day.
 
 ![Average daily returns minus SPY, from 5 days before to 5 days after strong good and bad news](results/event_study.png)
 
+*Blue dots: all 30 companies, with a line for the 95% range. White diamonds:
+without GME. Grey band: what random dates usually give.*
+
 Most of the move is on the news day itself. Prices had often risen before good
 news. **After strong bad news, falls continued:** 0.49% more over the next five
 days, or 0.42% without GameStop (GME). Random dates rarely showed falls that
@@ -64,8 +67,15 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-`requirements.txt` holds only the three packages the page needs. The page reads
-the saved summaries in [results/](results) and downloads no data.
+`requirements.txt` holds only the four packages the page needs. The page reads
+the saved summaries in [results/](results) and downloads no data. Under the
+findings it has three tabs:
+
+- **Explore:** each company's and industry's results, with or without GME. These
+  are noisy and exploratory, and do not change the main answer.
+- **Model check:** what VADER and FinBERT got right and confused on 150 hand
+  labels, as counts only.
+- **Method:** the five steps, with a made-up weekend headline as an example.
 
 ![The one-page report](results/report_page.png)
 
@@ -83,6 +93,7 @@ python study/score_headlines.py    # FinBERT: about 15 minutes or more
 python study/main_tests.py
 python study/event_study.py
 python study/extra_checks.py
+python study/explore_summary.py
 python chart.py
 python -m pytest study
 ```

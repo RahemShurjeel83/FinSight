@@ -69,6 +69,8 @@ def report(name, table):
         print(f"  {model:8} macro-F1 {macro_f1(table['truth'], table[model]):.3f} "
               f"({r[0]:.3f} to {r[1]:.3f})  correct {(table[model] == table['truth']).mean():.1%}  "
               + "  ".join(f"{x} {f1(table['truth'], table[model], x):.2f}" for x in LABELS))
+    correct = (table["finbert"] == table["truth"]).mean() - (table["vader"] == table["truth"]).mean()
+    rows.append([name, len(table), "finbert minus vader", rows[1][3] - rows[0][3], *gap, correct])
     print(f"  FinBERT minus VADER: {macro_f1(table['truth'], table['finbert']) - macro_f1(table['truth'], table['vader']):+.3f} "
           f"({gap[0]:+.3f} to {gap[1]:+.3f})")
     for model in ("vader", "finbert"):
@@ -95,6 +97,12 @@ def main():
         rows += report(name, table)
     pd.DataFrame(rows, columns=["test", "texts", "model", "macro_f1", "low", "high", "correct"]).to_csv(
         RESULTS / "model_comparison.csv", index=False)
+
+    # Counts only: how often each label was called good, neutral or bad.
+    counts = [[model, truth, guess, ((mine["truth"] == truth) & (mine[model] == guess)).sum()]
+              for model in ("vader", "finbert") for truth in LABELS for guess in LABELS]
+    pd.DataFrame(counts, columns=["model", "my_label", "model_said", "headlines"]).to_csv(
+        RESULTS / "model_confusion.csv", index=False)
 
 
 if __name__ == "__main__":

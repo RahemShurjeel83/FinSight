@@ -173,3 +173,7 @@ All of them are reported, whatever they show.
   two joins. 5 December 2018 was a market holiday and is not a trading day. Apart from
   the joins, the moves above 40% are GME in 2020-2021 and OXY on 9 March 2020. None is
   a stock split, so all were kept.
+- **Company and industry results.** Exploratory: added after the main results were known.
+  They use the same method, with 95% ranges, and never change the main answer. They are
+  also shown as "times in 100": of any two days with news, how often the day with more
+  of one thing also has more of the other. 50 is pure chance.

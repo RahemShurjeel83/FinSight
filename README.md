@@ -2,6 +2,8 @@
 
 **Does financial news move stock prices, or follow them?**
 
+**Live app:** <https://finsight-ddr8bqnmt8tsaohyfeexad.streamlit.app/>
+
 In this study, news followed price moves slightly more than it came before them.
 The effect is very small, a second scoring method did not confirm it, and we
 cannot tell which came first within a single day.

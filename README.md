@@ -130,8 +130,11 @@ only a number and a label for each headline. The headlines themselves are left o
 because of their licence. `make_labels.py` draws the same 150 headlines again,
 numbered to match. To use your own labels, replace that file.
 
-The one-off count that chose the 30 companies is not included as a script; its
-rules are described in the test plan.
+`choose_companies.py` shows how the 30 companies were chosen. It starts from the 500
+companies in the S&P 500 in December 2013, counts their headlines, and takes the
+three with the most coverage in each industry. You don't need to run it, because
+[companies.py](study/companies.py) already holds the result. It is a tidied version
+of the original one-off scripts, and it picks the same 30.
 
 ## Data and licences
 

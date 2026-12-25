@@ -61,7 +61,8 @@ That is possible, not proven, because the headlines have no reliable times.
 - **VADER does not confirm it.** With VADER, the price-first link is 0.010 and
   could be chance. The main scorer was FinBERT, which matched 150 hand labels
   better (0.592 against 0.479, where 1 is perfect), but still disagreed with
-  about 4 in 10.
+  about 4 in 10. Its lead of 0.113 has a range of -0.009 to 0.234. That includes
+  0, so on 150 headlines the lead could also be chance.
 - **Order within a day is unknown.** The headlines have dates but no reliable
   times.
 - **Coming first is not causing.** One event can move both the price and the news.

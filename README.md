@@ -31,12 +31,32 @@ large, though without GME it was close.
 0 means no link and 1 a perfect match. Brackets show the range that fits the
 data; if it includes 0, chance could explain the result.
 
+## The extra checks
+
+The plan promised to report all of these, whatever they showed. They never change
+the main answer.
+
+| Check | News first, all 30 | News first, without GME | Price first, all 30 | Price first, without GME |
+|---|---|---|---|---|
+| VADER instead of FinBERT | -0.001 (-0.013 to 0.012) | 0.002 (-0.010 to 0.014) | 0.010 (-0.003 to 0.021) | 0.010 (-0.003 to 0.022) |
+| Close-to-close returns | 0.019 (0.007 to 0.032) | 0.021 (0.008 to 0.033) | 0.060 (0.047 to 0.072) | 0.058 (0.045 to 0.072) |
+| No headlines about price moves | 0.005 (-0.009 to 0.018) | 0.008 (-0.006 to 0.022) | 0.039 (0.026 to 0.051) | 0.039 (0.026 to 0.052) |
+| 2014 to 2018 only | 0.010 (-0.008 to 0.030) | 0.012 (-0.007 to 0.033) | 0.054 (0.035 to 0.072) | 0.055 (0.035 to 0.074) |
+| 2019 to 2023 only | -0.003 (-0.023 to 0.016) | 0.000 (-0.020 to 0.019) | 0.042 (0.026 to 0.060) | 0.040 (0.023 to 0.059) |
+
+**One check does show a news-first link.** The main tests use the move from open to
+close. Close-to-close returns also include the overnight move, and with them both
+news-first ranges leave out 0. Both links are still below 0.03, the size the plan
+calls "too small to matter". Headlines published after the market closed could
+explain it: the price would react overnight, which counts as the next day's return.
+That is possible, not proven, because the headlines have no reliable times.
+
 ## Read this with care
 
 - **The effect is small.** Take any two days with news for one company. The one that
   followed the better return also has the better news about 51 to 52 times in 100, on
   average. Pure chance would be 50.
-- **One result partly disagrees.** Prices kept falling, compared with the market, after
+- **Strong bad news partly disagrees.** Prices kept falling, compared with the market, after
   strong bad news. That is news coming before a price move, not after it.
 - **VADER does not confirm it.** With VADER, the price-first link is 0.010 and
   could be chance. The main scorer was FinBERT, which matched 150 hand labels

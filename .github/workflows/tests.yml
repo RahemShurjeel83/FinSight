@@ -1,0 +1,17 @@
+# Runs the 14 tests on every push. They use made-up data, so nothing is downloaded.
+name: Tests
+on: push
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      # Only what the tests import, at the versions pinned in study/requirements.txt.
+      - run: pip install numpy pandas scipy pytest -c study/requirements.txt
+      - run: python -m pytest study

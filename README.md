@@ -90,9 +90,9 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-`requirements.txt` holds only the four packages the page needs. The page reads
-the saved summaries in [results/](results) and downloads no data. It has two
-screens:
+`requirements.txt` holds only the four packages the page needs, at the exact versions
+I tested with Python 3.13. The page reads the saved summaries in [results/](results)
+and downloads no data. It has two screens:
 
 - **Company explorer:** pick one of the 30 companies to see, in plain words,
   whether its news reacts to the price or predicts it, how the stock moved around

@@ -124,10 +124,14 @@ python chart.py
 python -m pytest study
 ```
 
-`make_labels.py` and `compare_models.py` compare VADER and FinBERT with hand
-labels. You need to make your own labels to run the comparison. The one-off count
-that chose the 30 companies is not included as a script; its rules are described
-in the test plan.
+`make_labels.py` and `compare_models.py` compare VADER and FinBERT with my 150 hand
+labels, which are in [results/my_labels.csv](results/my_labels.csv). That file holds
+only a number and a label for each headline. The headlines themselves are left out
+because of their licence. `make_labels.py` draws the same 150 headlines again,
+numbered to match. To use your own labels, replace that file.
+
+The one-off count that chose the 30 companies is not included as a script; its
+rules are described in the test plan.
 
 ## Data and licences
 
@@ -136,8 +140,8 @@ in the test plan.
   [data](https://huggingface.co/datasets/Zihan1004/FNSPID). Licensed CC BY-NC 4.0:
   **non-commercial use only**. Headlines were read from
   [this copy](https://huggingface.co/datasets/sabareesh88/FNSPID_nasdaq).
-- **No headlines or prices are included here**, only summary results. Scripts save
-  raw data in `data/`, which git ignores.
+- **No headlines or prices are included here**, only summary results and my 150 labels.
+  Scripts save raw data in `data/`, which git ignores.
 - **[FinBERT](https://huggingface.co/ProsusAI/finbert)** is licensed CC BY-NC-SA
   4.0, also non-commercial.
 - **[Twitter Financial News Sentiment](https://huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment)**,

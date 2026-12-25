@@ -80,7 +80,7 @@ def report(name, table):
 
 def main():
     sample = pd.read_csv(DATA / "label_sample.csv")
-    mine = sample.merge(pd.read_csv(DATA / "my_labels.csv"), on="id", validate="one_to_one")
+    mine = sample.merge(pd.read_csv(RESULTS / "my_labels.csv"), on="id", validate="one_to_one")
     assert len(mine) == 150 and mine["label"].isin(LABELS).all(), "labels are incomplete"
     mine = mine.rename(columns={"title": "text", "label": "truth"})
 

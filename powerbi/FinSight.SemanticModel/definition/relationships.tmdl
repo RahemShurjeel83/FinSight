@@ -1,0 +1,20 @@
+relationship 68ef7bad-155d-5f95-8048-0149c42315aa
+	fromColumn: tblNewsByYear.Ticker
+	toColumn: tblCompanies.Ticker
+
+relationship 2777ff65-ad06-5008-bd7c-9ff19cbd0864
+	fromColumn: tblEventTotals.Ticker
+	toColumn: tblCompanies.Ticker
+
+relationship a1640e19-0a16-5cb1-9798-a3a15f1a067e
+	fromColumn: tblEventDays.Ticker
+	toColumn: tblCompanies.Ticker
+
+relationship eedad9a2-3af5-5210-a064-347123a034f7
+	fromColumn: tblEventTotals.News
+	toColumn: tblNewsType.News
+
+relationship 387b12c9-cf2a-5a59-9588-271d2c833e74
+	fromColumn: tblEventDays.News
+	toColumn: tblNewsType.News
+

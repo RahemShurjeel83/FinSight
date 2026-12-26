@@ -1,0 +1,56 @@
+table tblCompanies
+
+	column Ticker
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ticker
+
+	column Company
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Company
+
+	column Industry
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Industry
+
+	partition tblCompanies = m
+		mode: import
+		source =
+				let
+					Rows = #table({"Ticker", "Company", "Industry"}, {
+						{"ABBV", "AbbVie", "Health care"},
+						{"CCI", "Crown Castle", "Telecoms"},
+						{"CLF", "Cleveland-Cliffs (Cliffs Natural)", "Materials"},
+						{"CMCSA", "Comcast", "Consumer discretionary"},
+						{"CMG", "Chipotle", "Consumer discretionary"},
+						{"COST", "Costco", "Consumer staples"},
+						{"CRM", "Salesforce", "Information technology"},
+						{"CSX", "CSX (railway)", "Industrials"},
+						{"CTL", "CenturyLink", "Telecoms"},
+						{"CVX", "Chevron", "Energy"},
+						{"D", "Dominion Energy", "Utilities"},
+						{"DUK", "Duke Energy", "Utilities"},
+						{"EOG", "EOG Resources (oil)", "Energy"},
+						{"FDX", "FedEx", "Industrials"},
+						{"GE", "General Electric", "Industrials"},
+						{"GILD", "Gilead Sciences", "Health care"},
+						{"GME", "GameStop", "Consumer discretionary"},
+						{"GS", "Goldman Sachs", "Financials"},
+						{"INTC", "Intel", "Information technology"},
+						{"KO", "Coca-Cola", "Consumer staples"},
+						{"MOS", "Mosaic (fertiliser)", "Materials"},
+						{"MRK", "Merck", "Health care"},
+						{"MS", "Morgan Stanley", "Financials"},
+						{"MU", "Micron", "Information technology"},
+						{"NEE", "NextEra Energy", "Utilities"},
+						{"NEM", "Newmont (gold)", "Materials"},
+						{"OXY", "Occidental Petroleum", "Energy"},
+						{"T", "AT&T", "Telecoms"},
+						{"WAG", "Walgreens", "Consumer staples"},
+						{"WFC", "Wells Fargo", "Financials"}
+					}),
+					Typed = Table.TransformColumnTypes(Rows, {{"Ticker", type text}, {"Company", type text}, {"Industry", type text}}, "en-US")
+				in
+					Typed

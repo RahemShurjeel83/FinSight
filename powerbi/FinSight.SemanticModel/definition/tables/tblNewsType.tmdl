@@ -1,0 +1,18 @@
+table tblNewsType
+
+	column News
+		dataType: string
+		summarizeBy: none
+		sourceColumn: News
+
+	partition tblNewsType = m
+		mode: import
+		source =
+				let
+					Rows = #table({"News"}, {
+						{"Good"},
+						{"Bad"}
+					}),
+					Typed = Table.TransformColumnTypes(Rows, {{"News", type text}}, "en-US")
+				in
+					Typed

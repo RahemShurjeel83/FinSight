@@ -4,6 +4,8 @@
 
 **Live app:** <https://finsight-ddr8bqnmt8tsaohyfeexad.streamlit.app/>
 
+**Power BI dashboard:** the same results, with filters by industry and company, in [powerbi/](powerbi)
+
 In this study, news followed price moves slightly more than it came before them.
 The effect is very small, a second scoring method did not confirm it, and we
 cannot tell which came first within a single day.

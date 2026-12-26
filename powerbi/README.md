@@ -1,5 +1,7 @@
 # FinSight in Power BI
 
+![The dashboard](dashboard.png)
+
 An interactive version of the results: filter by industry or company and every chart follows.
 
 **Open it:** install Power BI Desktop (Windows, free), open `FinSight.pbip`, then click **Refresh**.

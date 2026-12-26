@@ -3,9 +3,9 @@
   "name": "title",
   "position": {
     "x": 20,
-    "y": 8,
+    "y": 2,
     "z": 1000,
-    "height": 42,
+    "height": 54,
     "width": 836,
     "tabOrder": 1000
   },

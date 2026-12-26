@@ -6,6 +6,8 @@
 
 **Power BI dashboard:** the same results, with filters by industry and company, in [powerbi/](powerbi)
 
+![Power BI dashboard: moves around good and bad news, headlines per year and a company table](powerbi/dashboard.png)
+
 In this study, news followed price moves slightly more than it came before them.
 The effect is very small, a second scoring method did not confirm it, and we
 cannot tell which came first within a single day.
